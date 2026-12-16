@@ -1,3 +1,9 @@
+qemu (1:8.2.0+ds-1deepin27) unstable; urgency=medium
+
+  * clear the registers when cpu is reset.
+
+ -- Binbin Zhou <zhoubinbin@loongson.cn>  Wed, 16 Dec 2026 11:19:40 +0800
+
 qemu (1:8.2.0+ds-1deepin26) unstable; urgency=medium
 
   * Use the x86-64 cross toolchain to build the x86 firmware blobs
