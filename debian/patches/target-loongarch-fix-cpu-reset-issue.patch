@@ -1,0 +1,64 @@
+From 162db029fe3d9c99d316a37969d0d5bbc5a7fa72 Mon Sep 17 00:00:00 2001
+From: Xianglai Li <lixianglai@loongson.cn>
+Date: Mon, 21 Dec 2026 13:50:15 +0800
+Subject: [PATCH] target/loongarch: fix cpu reset issue
+
+When the CPU is reset, we should not clear PRCFG1, PRCFG2, PRCFG3, and the
+ASID register.
+
+Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
+---
+ target/loongarch/cpu.c | 2 +-
+ target/loongarch/cpu.h | 9 +++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/target/loongarch/cpu.c b/target/loongarch/cpu.c
+index f64bfb10..296b44e3 100644
+--- a/target/loongarch/cpu.c
++++ b/target/loongarch/cpu.c
+@@ -900,7 +900,7 @@ static void loongarch_cpu_reset_hold(Object *obj)
+ 
+     /* set CSR_PWCL.PTBASE and CSR_STLBPS.PS bits from CSR_PRCFG2 */
+     if (env->CSR_PRCFG2 == 0) {
+-        env->CSR_PRCFG2 = 0x3fffff000;
++        env->CSR_PRCFG2 = 0x3ffff000;
+     }
+     tlb_ps = ctz32(env->CSR_PRCFG2);
+     env->CSR_STLBPS = FIELD_DP64(env->CSR_STLBPS, CSR_STLBPS, PS, tlb_ps);
+diff --git a/target/loongarch/cpu.h b/target/loongarch/cpu.h
+index 46c8aa23..efb8482c 100644
+--- a/target/loongarch/cpu.h
++++ b/target/loongarch/cpu.h
+@@ -345,7 +345,6 @@ typedef struct CPUArchState {
+     uint64_t CSR_TLBEHI;
+     uint64_t CSR_TLBELO0;
+     uint64_t CSR_TLBELO1;
+-    uint64_t CSR_ASID;
+     uint64_t CSR_PGDL;
+     uint64_t CSR_PGDH;
+     uint64_t CSR_PGD;
+@@ -354,9 +353,6 @@ typedef struct CPUArchState {
+     uint64_t CSR_STLBPS;
+     uint64_t CSR_RVACFG;
+     uint64_t CSR_CPUID;
+-    uint64_t CSR_PRCFG1;
+-    uint64_t CSR_PRCFG2;
+-    uint64_t CSR_PRCFG3;
+     uint64_t CSR_SAVE[16];
+     uint64_t CSR_TID;
+     uint64_t CSR_TCFG;
+@@ -417,6 +413,11 @@ typedef struct CPUArchState {
+     uint64_t cpu_id;
+     uint32_t perf_event_num;
+ 
++    uint64_t CSR_ASID;
++    uint64_t CSR_PRCFG1;
++    uint64_t CSR_PRCFG2;
++    uint64_t CSR_PRCFG3;
++
+ #ifndef CONFIG_USER_ONLY
+     AddressSpace *address_space_iocsr;
+     uint32_t mp_state;
+-- 
+2.51.0
+
