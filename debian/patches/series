@@ -481,3 +481,4 @@ ARM-CCA/0029-hw-arm-virt-Add-measurement-log-for-confidential-boo.patch
 0285-Fix-IPI-interrupt-loss-issue.patch
 0286-sched_attr-Do-not-define-for-glibc-2.41.patch
 0287-Update-linux-headers-include-to-deepin-6.6-kernel.patch
+target-loongarch-clear-the-registers-when-cpu-is-res.patch
